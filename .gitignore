@@ -1,0 +1,8 @@
+# Event exports contain private production data.
+*.csv
+*.pdf
+*.json
+*.zip
+.DS_Store
+Thumbs.db
+node_modules/
