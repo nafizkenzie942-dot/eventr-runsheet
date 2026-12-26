@@ -67,6 +67,26 @@
   let submitAction = null;
   let timer;
   let issueLimit = 4;
+  let hintDismissed = false;
+
+  // Show the short walkthrough only for the built-in example and its suggested fix.
+  function showPilot(cues) {
+    const reference = example();
+    const matches = sheet.name === reference.name && sheet.venue === reference.venue &&
+      sheet.date === reference.date && cues.length === reference.cues.length &&
+      reference.cues.every((item, index) => {
+        const actual = cues[index];
+        const startMatches = item.start === actual.start ||
+          (item.id === 'rehearse' && actual.start === R.toMinutes('15:45'));
+        return actual.id === item.id && startMatches && item.duration === actual.duration &&
+          item.title === actual.title && item.area === actual.area && item.crew === actual.crew;
+      });
+    $('pilot').hidden = hintDismissed || !matches;
+    if (hintDismissed || !matches) return;
+    const solved = byId('rehearse').start === R.toMinutes('15:45');
+    $('challenge').hidden = solved;
+    $('solved').hidden = !solved;
+  }
   const modal = $('modal');
   const formatDate = (date, compact = false) => new Intl.DateTimeFormat('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', year: compact ? undefined : 'numeric', timeZone: 'UTC'
@@ -121,6 +141,7 @@
     if (history.length > 30) history.shift();
     sheet = valid;
     sample = options.sample === true;
+    if (sample) hintDismissed = false;
     if (options.reset) resetFilters();
     issueLimit = 4;
     if (modal.open) modal.close();
@@ -219,6 +240,7 @@
     set('clientCount', noun(cues.filter(c => c.client).length, 'cue') + ' visible to clients');
     listCues(review);
     showChecks(conflicts, waiting);
+    showPilot(cues);
   }
 
   const action = (name, caption, style = 'border') =>
@@ -396,6 +418,10 @@
   }
 
   const actions = {
+    hidePilot: () => {
+      hintDismissed = true;
+      $('pilot').hidden = true;
+    },
     jump: () => {
       $('checkTitle').focus({preventScroll: true});
       $('checkTitle').scrollIntoView({block: 'center'});

@@ -4,7 +4,7 @@ We welcome bug reports, accessibility improvements, documentation fixes and code
 
 ## Report a problem
 
-Open an issue with a descriptive title and include these details.
+[Open a feedback report](https://github.com/nafizkenzie942-dot/eventr-runsheet/issues/new?title=Run+sheet+feedback+%E2%80%93+&body=This+report+will+be+public.+Please+leave+out+names%2C+personal+information%2C+event+files+and+private+schedules.%0A%0A%2A%2AWhat+did+you+try%3F%2A%2A+%28Sample+%2F+rehearsal+%2F+real+event%29%0A%0A%2A%2AWhere+did+you+get+stuck%2C+or+what+helped%3F%2A%2A%0A%0A%2A%2AWhat+single+change+would+make+this+more+useful%3F%2A%2A%0A%0A%2A%2ADevice+and+browser%2A%2A+%28optional%29%0A) or [browse existing issues](https://github.com/nafizkenzie942-dot/eventr-runsheet/issues) first. Use a descriptive title and include these details.
 
 - What you did, starting from **Open → Load sample event**
 - What you expected and what happened instead
@@ -23,7 +23,8 @@ Never attach real production notes or customer information. If a bug could expos
 
 ## Manual checks
 
-- Load the sample. Resolve the 15-minute stage conflict and undo the change.
+- Load the sample. Select **Review the clash** and confirm the 15-minute shift. Check that the feedback link contains only generic questions. Undo the change and verify that the prompt returns.
+- Dismiss the sample hint or create a new event and verify the walkthrough stays hidden.
 - Open the client agenda. Confirm the sound check, production notes and crew assignments are absent, including from the print preview.
 - Mark an approved cue complete. Change its time and verify it returns to review.
 - Add a cue at 23:50 lasting 20 minutes. Check the next day's end date in the crew CSV.

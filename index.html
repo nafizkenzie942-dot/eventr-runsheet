@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122f29">
-  <title>EVENTR · Run Sheet</title>
+  <title>EVENTR Run Sheet · Catch stage and crew clashes</title>
+  <meta name="description" content="Try a one-minute scheduling challenge. Catch double bookings, keep production notes private and print a client agenda. Free and open source.">
+  <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="style.css">
   <script defer src="schedule.js"></script>
   <script defer src="app.js"></script>
@@ -43,6 +45,21 @@
       <span id="mobileDone"></span>
       <button class="plain" data-action="jump"><span id="jumpCount"></span><i data-icon="arrow"></i></button>
     </div>
+    <section class="pilot" id="pilot" aria-label="Sample challenge" hidden>
+      <div class="challenge" id="challenge">
+        <div><b>Can you free up the main stage?</b>
+          <p>The sound check and rehearsal overlap by 15 minutes. Move the rehearsal without delaying registration.</p>
+        </div>
+        <button class="primary" data-action="shift" data-id="rehearse">Review the clash</button>
+      </div>
+      <div class="challenge" id="solved" hidden>
+        <div><b>Stage clash resolved</b>
+          <p>The rehearsal now ends at 16:15, just as registration begins. Would your team need a break between them?</p>
+        </div>
+        <div class="pilot-links"><a href="https://github.com/nafizkenzie942-dot/eventr-runsheet/issues/new?title=Run+sheet+feedback+%E2%80%93+&amp;body=This+report+will+be+public.+Please+leave+out+names%2C+personal+information%2C+event+files+and+private+schedules.%0A%0A%2A%2AWhat+did+you+try%3F%2A%2A+%28Sample+%2F+rehearsal+%2F+real+event%29%0A%0A%2A%2AWhere+did+you+get+stuck%2C+or+what+helped%3F%2A%2A%0A%0A%2A%2AWhat+single+change+would+make+this+more+useful%3F%2A%2A%0A%0A%2A%2ADevice+and+browser%2A%2A+%28optional%29%0A" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Give feedback</a><a href="https://github.com/nafizkenzie942-dot/eventr-runsheet" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Star on GitHub</a></div>
+      </div>
+      <button data-action="hidePilot" class="plain hide-hint" aria-label="Dismiss sample hint"><i data-icon="close"></i></button>
+    </section>
     <div class="layout">
       <section class="agenda" aria-labelledby="agendaTitle">
         <div class="row section-title"><h2 id="agendaTitle">Run of show</h2>
@@ -83,6 +100,12 @@
         </button>
       </aside>
     </div>
+    <section class="feedback-bar" aria-label="Feedback and source code">
+      <div><b>What would make this useful at your next event?</b>
+        <p>Reply to the person who shared this, or open a public GitHub issue. Leave out private event details.</p>
+      </div>
+      <div class="pilot-links"><a href="https://github.com/nafizkenzie942-dot/eventr-runsheet/issues/new?title=Run+sheet+feedback+%E2%80%93+&amp;body=This+report+will+be+public.+Please+leave+out+names%2C+personal+information%2C+event+files+and+private+schedules.%0A%0A%2A%2AWhat+did+you+try%3F%2A%2A+%28Sample+%2F+rehearsal+%2F+real+event%29%0A%0A%2A%2AWhere+did+you+get+stuck%2C+or+what+helped%3F%2A%2A%0A%0A%2A%2AWhat+single+change+would+make+this+more+useful%3F%2A%2A%0A%0A%2A%2ADevice+and+browser%2A%2A+%28optional%29%0A" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Give feedback</a><a href="https://github.com/nafizkenzie942-dot/eventr-runsheet" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View on GitHub</a></div>
+    </section>
     <footer><span>EVENTR · Run Sheet</span><span>All times are local to the venue.</span><button class="plain" data-action="help"><i data-icon="help"></i>Quick guide</button></footer>
   </main>
   <section id="printout" aria-label="Printable client agenda"></section>

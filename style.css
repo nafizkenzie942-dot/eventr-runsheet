@@ -294,3 +294,26 @@ input[type=checkbox] {width: 18px; height: 18px; accent-color: var(--green); mar
   .agenda-preview {font-size: 12pt}
   .agenda-item {grid-template-columns: 30% 1fr}
 }
+
+/* The sample challenge never appears on a client printout. */
+.pilot, .feedback-bar {
+  position: relative; margin: -7px 0 26px; border-radius: 15px; background: #e7f3dc;
+  border: 1px solid #cedfc1; padding: 18px 54px 18px 21px; overflow-wrap: anywhere;
+}
+.feedback-bar {margin: 26px 0 0; background: white; border-color: var(--line); padding-right: 21px}
+.challenge, .feedback-bar {display: flex; justify-content: space-between; align-items: center; gap: 12px 24px}
+.challenge b, .feedback-bar b {font-size: 16px}
+.challenge p, .feedback-bar p {font-size: 14px; color: #38594c; line-height: 1.5; margin-top: 4px}
+.pilot-links {display: flex; flex-wrap: wrap; gap: 8px 17px; flex: none; max-width: 100%}
+.pilot-links a {display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600; color: #15583f; text-decoration: underline; text-underline-offset: 3px}
+.pilot-links a:focus-visible {outline: 3px solid var(--green); outline-offset: 3px}
+.pilot .hide-hint {position: absolute; right: 7px; top: 7px; min-width: 40px}
+@media (max-width: 800px) {
+  .challenge, .feedback-bar {flex-direction: column; align-items: flex-start}
+  .pilot, .feedback-bar {margin-top: 12px; margin-bottom: 19px; padding: 16px}
+  .challenge b {display: block; padding-right: 32px}
+  .pilot .hide-hint {top: 5px; right: 3px}
+}
+@media print {
+  .pilot, .feedback-bar {display: none !important}
+}

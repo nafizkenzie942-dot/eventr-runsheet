@@ -2,15 +2,26 @@
 
 An offline planner for stage managers, volunteer crews and event organisers. Build a timed running order, catch double bookings and print an agenda that leaves production notes backstage.
 
+**[Try the interactive demo](https://eventr-runsheet.nafiz-kenzie-1119.chatgpt.site)** · [Share feedback](https://github.com/nafizkenzie942-dot/eventr-runsheet/issues/new?title=Run+sheet+feedback+%E2%80%93+&body=This+report+will+be+public.+Please+leave+out+names%2C+personal+information%2C+event+files+and+private+schedules.%0A%0A%2A%2AWhat+did+you+try%3F%2A%2A+%28Sample+%2F+rehearsal+%2F+real+event%29%0A%0A%2A%2AWhere+did+you+get+stuck%2C+or+what+helped%3F%2A%2A%0A%0A%2A%2AWhat+single+change+would+make+this+more+useful%3F%2A%2A%0A%0A%2A%2ADevice+and+browser%2A%2A+%28optional%29%0A) · [Contribute](CONTRIBUTING.md)
+
 ![Two bookings overlap on the main stage. The run sheet suggests moving the rehearsal to 15:45.](run-sheet.svg)
 
 ## Try it in a minute
 
-1. Choose **Code → Download ZIP** on GitHub. Extract the folder and open [index.html](index.html) in a modern browser with JavaScript enabled. Keep the HTML, CSS and JavaScript files together. No sign-up, installation or build is needed.
-2. In the fictional **Kochi Design Social** sample, the sound check finishes at 15:45 while the rehearsal starts at 15:30. Both need the main stage.
-3. Open **Preflight checks → Move to 15:45**. Confirm the change. Only the rehearsal moves. The remaining check is a pending client decision on the opening remarks.
-4. Open **Client agenda**. The production activities are hidden. Preview the five public cues, then print or save a PDF from the browser.
-5. Select **New event** to build your own schedule. Select **Open → Load sample event** to explore the demo again.
+1. [Open the sample event](https://eventr-runsheet.nafiz-kenzie-1119.chatgpt.site) in your browser. No account or download is needed to try it. If you have already used the app, export your current plan before choosing **Open → Load sample event**.
+2. In the fictional **Kochi Design Social** schedule, sound check and speaker rehearsal both need the main stage from 15:30 to 15:45.
+3. Select **Review the clash → Move cue**. Check that the rehearsal finishes by 16:15 and registration stays on time. **Undo** restores the original schedule.
+4. Open **Client agenda** and preview the five public activities. Production notes and crew assignments stay out of the printout.
+
+### Can it handle your event?
+
+Try planning three activities from a rehearsal or workshop with made-up names. Which step would you still need a spreadsheet for? [Tell us what happened](https://github.com/nafizkenzie942-dot/eventr-runsheet/issues/new?title=Run+sheet+feedback+%E2%80%93+&body=This+report+will+be+public.+Please+leave+out+names%2C+personal+information%2C+event+files+and+private+schedules.%0A%0A%2A%2AWhat+did+you+try%3F%2A%2A+%28Sample+%2F+rehearsal+%2F+real+event%29%0A%0A%2A%2AWhere+did+you+get+stuck%2C+or+what+helped%3F%2A%2A%0A%0A%2A%2AWhat+single+change+would+make+this+more+useful%3F%2A%2A%0A%0A%2A%2ADevice+and+browser%2A%2A+%28optional%29%0A) or reply directly to whoever shared the demo. GitHub issues are public. Please leave out names, contact details and actual event files.
+
+If you find the project useful, a GitHub star helps other organisers discover it.
+
+## Run it offline
+
+Choose **Code → Download ZIP** on GitHub. Extract the folder and open [index.html](index.html) in a modern browser with JavaScript enabled. Keep the HTML, CSS and JavaScript files together. No installation or build is required.
 
 If a mobile file viewer blocks JavaScript or linked files, open the project in a full browser via a static web server. For a local desktop server, run the following command from the extracted folder and visit [localhost](http://localhost:8000).
 
@@ -37,7 +48,7 @@ A **cue** is one scheduled activity. Give it a start time and duration. Add a lo
 
 The client agenda can include cues still waiting for approval. Check the warning and review all visible names and titles before sending a copy. When printing, turn off browser headers and footers to keep local file paths off the page.
 
-The app runs locally with no third-party requests, accounts or analytics. It stores one current event in the browser when storage is available. Local storage is unencrypted and may be cleared by the browser. Different browsers, devices or file paths can have separate storage. **Export a JSON backup before closing the page or replacing the event.** There is no live sync or automatic cloud recovery.
+The app processes schedules in your browser without analytics or event uploads. The hosted demo loads its files over the network. The feedback and source links open GitHub only when you follow them. You need a GitHub account to post an issue or give a star. It stores one current event in the browser when storage is available. Local storage is unencrypted and may be cleared by the browser. Different browsers, devices or file paths can have separate storage. **Export a JSON backup before closing the page or replacing the event.** There is no live sync or automatic cloud recovery.
 
 Keep real events, contact details and exported files out of public issues, screenshots and commits. Treat incoming backups as untrusted. The importer validates a versioned schema and limits files to 1 MiB. The CSV writer quotes values and prefixes common spreadsheet formula markers with an apostrophe.
 
